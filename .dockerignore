@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!aiguard/
+!aiguard/*.py
+**/__pycache__/
