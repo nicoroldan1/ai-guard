@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from pathlib import Path
 import threading
 import time
 from contextlib import asynccontextmanager
@@ -7,7 +8,8 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from . import local
@@ -54,7 +56,7 @@ async def lifespan(app):
         thread.join(timeout=2)
 
 
-app = FastAPI(title="AIGuard · Piloto local", version="0.1.0", lifespan=lifespan,
+app = FastAPI(title="AIGuard · Piloto local", version="0.2.0", lifespan=lifespan,
               docs_url=None, redoc_url=None)
 api = APIRouter(prefix="/v1")
 bearer = HTTPBearer(auto_error=False)
@@ -65,6 +67,11 @@ async def private(request, call_next):
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; "
+        "form-action 'none'; media-src 'self' blob:; connect-src 'self'; script-src 'self'"
+    )
+    response.headers["Referrer-Policy"] = "no-referrer"
     return response
 
 
@@ -304,3 +311,11 @@ def metrics(user: User = inspect) -> Metrics:
 
 
 app.include_router(api)
+
+UI = Path(__file__).parent / "ui"
+app.mount("/ui", StaticFiles(directory=UI), name="ui")
+
+
+@app.get("/", include_in_schema=False)
+def panel():
+    return FileResponse(UI / "index.html")

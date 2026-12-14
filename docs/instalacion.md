@@ -1,4 +1,4 @@
-# AIGuard 0.1 · Instalación en la PC del piloto
+# AIGuard 0.2 · Instalación en la PC del piloto
 
 **Objetivo de aceptación**. En una PC dedicada, ver un evento de prueba autorizado en la bandeja, acceder a su evidencia, tomarlo, cerrarlo y reconstruir la intervención después de reiniciar. Usar un sitio por instancia y un único proceso de API. La primera prueba requiere una sola cámara.
 
@@ -31,7 +31,7 @@ ollama pull qwen3-vl:2b-instruct
 python -m uvicorn aiguard.api:app --host 127.0.0.1 --port 8080 --no-access-log --no-proxy-headers
 ```
 
-Dejar el servicio corriendo. En una segunda terminal, con el mismo entorno virtual, ejecutar `python -m aiguard.watch` para seguir alertas sin tomar. Pide la clave de forma oculta. Cada tres segundos informa cambios de bandeja y fallas. El sonido depende de la terminal. El monitoreo deja de verse al cerrar la consola. Para un equipo permanente, configurar el arranque nativo con un usuario dedicado, directorio de trabajo fijo y reinicio ante fallas, o usar la ruta B.
+Dejar el servicio corriendo. Opcionalmente, en una segunda terminal, con el mismo entorno virtual, ejecutar `python -m aiguard.watch` para seguir alertas sin tomar. Pide la clave de forma oculta. Cada tres segundos informa cambios de bandeja y fallas. El sonido depende de la terminal. El monitoreo deja de verse al cerrar la consola. Para un equipo permanente, configurar el arranque nativo con un usuario dedicado, directorio de trabajo fijo y reinicio ante fallas, o usar la ruta B.
 
 ### Ruta B · Docker Compose
 
@@ -64,7 +64,16 @@ ssh -N -L 127.0.0.1:8080:127.0.0.1:8080 usuario@equipo-del-piloto
 
 Los ejemplos siguientes funcionan tanto en la PC destino como en la terminal con el túnel. No abrir puertos del router ni publicar Frigate, Ollama, la API o las grabaciones en internet.
 
-## Primera puesta en marcha
+## Primera puesta en marcha desde el panel
+
+1. Con el servidor en marcha, abrir [AIGuard](http://127.0.0.1:8080/) en la PC de destino o mediante el túnel privado. Usar un navegador actualizado. El panel viene con la API y no requiere instalar Node.
+2. Ingresar con la clave de administrador emitida por `bootstrap`. Registrar nombre, zona horaria y retención. Guardar el sitio permite continuar el alta en otro momento.
+3. Vincular la primera cámara con su identificador de Frigate, nombre visible y zonas de muro e interior. Corregir los avisos de conexión y guardar hasta que pase la comprobación. Habilitar explícitamente y verificar un evento consentido en **Eventos**.
+4. Desde **Equipo**, crear un acceso individual por operador y por auditor. Guardar cada clave en el momento de crearla. En celular se llega por **Más**.
+5. Como operador, entrar en **Alertas**, tomar un caso, ver la grabación, etiquetar la observación y registrar la resolución. Si cambia el turno, liberar el caso. Verificar la actividad en **Auditoría** con una cuenta autorizada.
+6. Cerrar sesión al salir del puesto. Recargar la pestaña también requiere volver a ingresar. Las claves son revocables y no vencen automáticamente en esta versión. Si se pierde conexión, el panel conserva los últimos datos disponibles y avisa que están desactualizados. Aplicar el procedimiento de supervisión manual durante la interrupción.
+
+## Alternativa por API para instalaciones técnicas
 
 Ejemplo con nombres ficticios. Sustituir `camara_prueba`, `muro` e `interior` por los identificadores exactos de Frigate. No incluir URL de video, claves RTSP ni datos personales. La función evita poner la clave en la línea de comandos de curl.
 

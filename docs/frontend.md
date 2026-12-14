@@ -2,6 +2,19 @@
 
 **Resultado del primer lanzamiento**. Un administrador puede preparar una instalación y comprobarla. Dos operadores pueden gestionar una misma bandeja sin pisarse. Una persona autorizada puede investigar cómo se llegó a una decisión. El éxito se demuestra con un evento autorizado desde la cámara hasta el cierre y su auditoría.
 
+## Estado en 0.2
+
+Las entregas 1 a 3 se implementaron en [el cliente local](../aiguard/ui/) sobre FastAPI. El panel usa rutas con `#/` para conservar una sola raíz de servidor. Administración y evaluación se abren desde el menú, con las rutas `#/sitio`, `#/camaras`, `#/equipo`, `#/piloto` y `#/auditoria`. El primer ingreso siempre valida la clave. La sesión se mantiene en memoria y se pierde al recargar.
+
+La prueba de navegador se ejecuta con Python 3.12, Playwright para Python, Chromium y FFmpeg con libx264. Utiliza una base temporal y adaptadores de prueba. Para correrla junto al resto de la suite, apuntar la variable al ejecutable de Chromium instalado.
+
+```bash
+python -m pip install playwright
+AIGUARD_TEST_BROWSER=/usr/bin/chromium python -m unittest -v
+```
+
+Sin esa variable se omiten las pruebas de navegador. Si cambia el contrato de FastAPI, regenerar los [tipos](../types/api.d.ts) con `PYTHONPATH=. python types/generate.py`. Las pruebas de campo de [la guía de instalación](instalacion.md) siguen pendientes.
+
 ## Mapa de producto
 
 | Área | Pantallas y ruta propuesta | Acción principal | Quién entra |
@@ -92,7 +105,7 @@ Si aparecen ambas zonas, el aviso interior es inmediato al recibirlo y el análi
 
 ## Contrato para construir el cliente P0
 
-- Generar tipos a partir de `/openapi.json`. Usar `Authorization: Bearer <clave>` solo en encabezado. Mantener la clave del piloto en memoria. Servir la interfaz y API desde el mismo origen mediante proxy local. La API no habilita CORS abierto. Sin SDK de terceros ni caché persistente para eventos o clips.
+- Generar tipos a partir de `/openapi.json`. Usar `Authorization: Bearer <clave>` solo en encabezado. Mantener la clave del piloto en memoria. La interfaz y la API se sirven desde el mismo origen en FastAPI. La API no habilita CORS abierto. Sin SDK de terceros ni caché persistente para eventos o clips.
 - `admin` administra, opera y audita. `operator` puede leer sitio, cámaras, estado y eventos, ver evidencia, tomar, liberar lo propio, resolver y etiquetar. `auditor` puede leer esos metadatos, métricas y auditoría, sin video ni escrituras. El servidor comprueba permisos en cada solicitud.
 - Usar segundos Unix multiplicados por 1000 para fechas JavaScript. Representar con la zona del sitio y mostrar fecha completa al cruzar medianoche. `started` corresponde a Frigate, `received` a la entrada local, `alert_at` al aviso en bandeja y `taken_at` a la toma. Ninguno implica entrega por un canal externo.
 - `state` acepta `open`, `taken`, `closed` y `unalerted`. `result` y `truth` aceptan `climbing`, `not_climbing` e `inconclusive` o quedan nulos. `disposition` acepta `relevant`, `false_alert` o `uncertain`. Enviar solo los campos del esquema. Las actualizaciones PUT de cámara requieren el objeto completo, incluido `enabled`.

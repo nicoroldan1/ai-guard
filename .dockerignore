@@ -2,4 +2,6 @@
 !requirements.txt
 !aiguard/
 !aiguard/*.py
+!aiguard/ui/
+!aiguard/ui/*
 **/__pycache__/
