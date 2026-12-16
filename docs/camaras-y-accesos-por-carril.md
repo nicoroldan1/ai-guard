@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | Interfaz oficial del controlador por red local | Si brinda comando de apertura y estado documentados | Requiere confirmar modelo, permisos y protocolo con el fabricante |
 | Módulo de E/S con relé de contacto seco | Si la placa admite entrada de pulsador; el relé genera un pulso y no alimenta el motor | El acuse del relé no demuestra movimiento. Usar un módulo apto y un instalador |
-| Relé Wi-Fi local, por ejemplo Shelly Plus 1 o un Sonoff cuyo modelo declare contacto seco | Piloto, si la entrada es compatible y permite funcionamiento local y pulso breve | No cualquier interruptor Wi-Fi sirve. Preferir Ethernet en producción. Verificar que al volver la energía no emita un pulso |
+| Relé Wi-Fi local, por ejemplo Shelly Plus 1 o Sonoff MINI-D (contacto seco documentado; validar integración local y pulso) | Piloto, si la entrada es compatible y permite funcionamiento local y pulso breve | No cualquier interruptor Wi-Fi sirve. Preferir Ethernet en producción. Verificar que al volver la energía no emita un pulso |
 | Cámara fija o webcam mirando el brazo | Evidencia secundaria de abierto/cerrado; una vista lateral y estable simplifica el piloto | Oclusión, oscuridad o video viejo → desconocido. Nunca usar video para decidir si es seguro cerrar |
 | Señal de estado del controlador o sensor de posición | Confirmación de posición física | No confirma que el vehículo pasó; para eso hace falta una detección de paso independiente |
 
@@ -45,4 +45,4 @@ Secuencia: permiso manual o automatizado válido → orden única con vencimient
 
 - [Frigate: vista en vivo](https://docs.frigate.video/configuration/live/) y [lectura de patentes](https://docs.frigate.video/configuration/license_plate_recognition/).
 - [Qwen3-VL 2B Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF) y [Gemini Decision 2: precios y tratamiento de datos](https://aistudio.google.com/docs/pricing#gemini-decision-2).
-- [Axis: alternativas de conexión de barrera](https://help.axis.com/en-us/axis-license-plate-verifier) y [Shelly Plus 1: ficha técnica](https://kb.shelly.cloud/knowledge-base/shelly-plus-1).
+- [Axis: alternativas de conexión de barrera](https://help.axis.com/en-us/axis-license-plate-verifier) y [Shelly Plus 1: ficha técnica](https://kb.shelly.cloud/knowledge-base/shelly-plus-1) y [Sonoff MINI-D: manual](https://support.sonoff.tech/mini-d-usermanual/).
