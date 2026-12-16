@@ -4,6 +4,7 @@ Suite de seguridad para monitorear instalaciones, gestionar visitas y operar acc
 
 ## Empezar
 
+- [Cámaras en vivo, alertas y accesos por carril](docs/camaras-y-accesos-por-carril.md): arquitectura y pruebas antes de conectar hardware.
 - [Instalación en la PC del piloto](docs/instalacion.md) con Python o Docker Compose, primer administrador, conexión a Frigate y Ollama, pruebas y recuperación.
 - [Plan del frontend](docs/frontend.md) con 41 historias, pantallas, roles, criterios de aceptación y dependencias de la suite.
 - [Visión y alcance original](docs/producto-y-piloto.md).
